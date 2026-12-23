@@ -1,21 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+:root{
+  --bg: #F2DCC3;
+  --ink: #000;
+  --surface: #fff;
+  --panel: rgba(255, 230, 218, 0.777);
+  --shadow: #000;
+  --found: #E95838;
+  --exist: #DB3A34;
+  --absent: #d9c3aa;
+  --accent-text: #E95838;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"]{
+  --bg: #2A2220;
+  --ink: #F2DCC3;
+  --surface: #453833;
+  --panel: rgba(255, 230, 218, 0.08);
+  --shadow: #000;
+  --absent: #1d1716;
+  --accent-text: #FF7E5F;
+  color-scheme: dark;
+}
+
+/* Orange / bleu : distinguables avec les daltonismes courants */
+:root[data-contrast="true"]{
+  --exist: #4A9BE8;
+}
 
 *{
+  box-sizing: border-box;
   padding: 0;
   margin: 0;
 }
 
 body{
-  background: #F2DCC3;
-  display: flex;
-  justify-content: center;
-  height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+button{
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible{
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
 }
 
 #app{
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before{
+    animation: none !important;
+    transition: none !important;
+  }
 }

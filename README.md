@@ -47,6 +47,23 @@ npm run dev
 ```bash
 npm run build 
 ``` 
+- Run the tests :
+```bash
+npm test
+```
+
+### French Words API
+The words come from the [French Words API](https://github.com/rochesebastien/french_words_api); the game itself (puzzles, marks, tries, victory) is played by the two functions of `api/`, so the answer never reaches the browser before the end.
+
+They need `FRENCH_WORDS_API_TOKEN`: copy `.env.example` to `.env.local`, and set the same variable on Vercel. `npm run dev` serves these functions too.
+
+## 🎮 Game modes & options
+
+- **Mot du jour** : one word a day, the same for everybody
+- **Suite du jour** : 5 words a day, from 5 to 9 letters
+- **Mots infinis** : random words, as long as you win
+- **Paramètres** : dark theme, colorblind colors, AZERTY / QWERTY, timer, hard mode, word length and number of tries of the infinite mode
+
 ## 🏆 Credits 🤝
 
 The inspiration for this project came from these sites which are similar projects at best

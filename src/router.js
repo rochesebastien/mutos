@@ -11,19 +11,9 @@ const routes = [
     component: Home
   },
   {
-    path: '/game/day',
+    path: '/game/:mode(day|daysuite|infinite)',
     component: Game,
-    props: { mode: "day" }
-  },
-  {
-    path: '/game/daysuite',
-    component: Game,
-    props: { mode: "daysuite" }
-  },
-  {
-    path: '/game/infinite',
-    component: Game,
-    props: { mode: "infinite" }
+    props: true
   },
   {
     path: '/settings',
@@ -34,14 +24,6 @@ const routes = [
     component: Rules
   },
   {
-    path: '',
-    component: Home
-  },
-  {
-    path: '/',
-    component: Home
-  },
-  {
     // Route pour l'erreur 404
     path: '/:catchAll(.*)',
     name: 'Error',
@@ -49,10 +31,9 @@ const routes = [
   }
 ]
 
-
 const router = createRouter({
   history: createWebHistory(),
-  routes    
+  routes
 })
 
 export default router

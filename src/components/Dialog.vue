@@ -1,42 +1,38 @@
 <script setup>
 defineProps({
-  error_msg:String,
+  message: String,
 })
 </script>
 
 <template>
-    <div class="dialog_ctn">
-        <div class="dialog">
-            {{ error_msg }}
-        </div>
+    <div class="dialog_ctn" :class="{ dialog_see: message }" role="status">
+        <div class="dialog">{{ message }}</div>
     </div>
 </template>
 
 
 <style scoped>
-
 .dialog_ctn{
     position: fixed;
-    width: 100vw;
+    width: 100%;
     z-index: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
     top: 30px;
     left: 0;
+    padding: 0 16px;
     opacity: 0;
+    pointer-events: none;
     transition: 0.1s ease-in;
-    transform: translateY(0px);
 }
 .dialog{
-    background-color: #e958388a;
+    background-color: #E95838;
+    color: #000;
     text-align: center;
     padding: 20px 10px;
-    min-width: 500px;
+    width: min(500px, 100%);
     border-radius: 8px;
     box-shadow: 0 8px 10px rgba(0, 0, 0, 0.33);
-    font-family: 'Montserrat', sans-serif;
-
 }
 
 .dialog_see{
