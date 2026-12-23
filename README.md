@@ -52,7 +52,10 @@ npm run build
 npm test
 ```
 
-The game needs the [French Words API](https://github.com/rochesebastien/french_words_api), and uses the production one by default. To use a local API, copy `.env.example` to `.env.local`. If the API moves to another domain, also change `connect-src` in `vercel.json`, otherwise the browser will block it.
+### French Words API
+The words come from the [French Words API](https://github.com/rochesebastien/french_words_api); the game itself (puzzles, marks, tries, victory) is played by the two functions of `api/`, so the answer never reaches the browser before the end.
+
+They need `FRENCH_WORDS_API_TOKEN`: copy `.env.example` to `.env.local`, and set the same variable on Vercel. `npm run dev` serves these functions too.
 
 ## 🎮 Game modes & options
 

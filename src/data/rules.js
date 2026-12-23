@@ -1,5 +1,19 @@
 export const normalize = (key) => key.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
+// found : bien placée, exist : mal placée (jamais plus de fois que le mot ne contient la lettre), absent
+export function markGuess(guess, answer) {
+  const left = {};
+  [...answer].forEach((letter, i) => {
+    if (guess[i] !== letter) left[letter] = (left[letter] ?? 0) + 1;
+  });
+  return [...guess].map((letter, i) => {
+    if (letter === answer[i]) return 'found';
+    if (!left[letter]) return 'absent';
+    left[letter]--;
+    return 'exist';
+  });
+}
+
 // Meilleur indice connu pour chaque lettre, pour colorer le clavier
 export function letterMarks(guesses, marks) {
   const rank = { absent: 1, exist: 2, found: 3 };

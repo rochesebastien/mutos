@@ -9,13 +9,13 @@ import Keyboard from './Keyboard.vue';
 
 // Une grille = un mot : changer la :key du composant pour passer au mot suivant
 const props = defineProps({
-  puzzle: { type: Object, required: true }, // { id, length, first, tries }
+  puzzle: { type: Object, required: true }, // { id, length, first, tries, sealed }
   saved: { type: Array, default: () => [] }, // essais d'une partie à reprendre
 });
 const emit = defineEmits(['guess', 'finished', 'expired']);
 const time = defineModel('time', { type: Number, default: 0 });
 
-const { id, length, first, tries } = props.puzzle;
+const { length, first, tries, sealed } = props.puzzle;
 const guesses = ref([]);
 const marks = ref([]);
 const current = ref(first);
@@ -44,7 +44,7 @@ function showMessage(text) {
 async function check(words) {
   busy.value = true;
   try {
-    const result = await Repository.checkGuesses(id, words);
+    const result = await Repository.checkGuesses(sealed, words);
     if (result.valid) {
       guesses.value = words;
       marks.value = result.marks;
