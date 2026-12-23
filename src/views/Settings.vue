@@ -28,7 +28,7 @@ function reset() {
 
     <h2>Affichage</h2>
     <Choice v-model="settings.theme" label="Thème"
-      :options="[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']]" />
+      :options="[['light', 'Clair'], ['dark', 'Sombre']]" />
     <Choice v-model="settings.contrast" label="Couleurs pour daltoniens"
       help="Les lettres mal placées passent du rouge au bleu." :options="[[false, 'Non'], [true, 'Oui']]" />
     <Choice v-model="settings.keyboard" label="Clavier" :options="[['azerty', 'AZERTY'], ['qwerty', 'QWERTY']]" />
