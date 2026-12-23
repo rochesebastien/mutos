@@ -2,16 +2,14 @@
 defineProps({
     value: String,
     link: String,
-  }); 
-  
+  });
+defineEmits(['click']);
 </script>
 
 <template>
-    <div v-if="link" class="form_btn">
-            <router-link :to="link" class="btn">{{ value }}</router-link>
-        </div>
-    <div v-else class="form_btn">
-            <button class="btn">{{ value }}</button>
+    <div class="form_btn">
+        <router-link v-if="link" :to="link" class="btn">{{ value }}</router-link>
+        <button v-else type="button" class="btn" @click="$emit('click')">{{ value }}</button>
     </div>
 </template>
 
@@ -20,20 +18,18 @@ defineProps({
 .form_btn{
     display: flex;
     justify-content: center;
-    height: 55px;
     margin-top:20px;
     height:70px;
 }
 
 .btn{
     text-decoration: none;
-    background-color: #fff;
-    font-family: 'Montserrat', sans-serif;
+    background-color: var(--surface);
     border-radius: 8px;
-    color: black;
-    box-shadow: 0 9px black;
+    color: var(--ink);
+    box-shadow: 0 9px var(--shadow);
     margin-bottom: 20px;
-    width: 300px;
+    width: min(300px, 100%);
     height:60px;
     transition: 0.1s ease-in;
     display: flex;

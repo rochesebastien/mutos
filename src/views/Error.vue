@@ -14,14 +14,13 @@
       <p>Mot trouvé : <b>Erreur</b></p>
       <p>Nombre de lettres : <b>404</b></p>
 
-      <p style="line-height: 115%;">Définition : La page que vous essayez d'atteindre n'<b>existe pas</b> encore, attendez la prochaine édition du Larousse 👩🏻‍🦰</p>
+      <p>Définition : La page que vous essayez d'atteindre n'<b>existe pas</b> encore, attendez la prochaine édition du Larousse 👩🏻‍🦰</p>
     </div>
 </template>
 
 <style scoped>
 
 .error_ctn{
-  padding-top: 100px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -30,17 +29,15 @@
 }
 p{
   width: 70%;
-  font-family: 'Montserrat', sans-serif;
 }
 h1{
-  font-family: 'Montserrat', sans-serif;
-  color: black;
-  font-size: 6rem;
+  font-size: clamp(2rem, 9vw, 6rem);
   display: flex;
+  flex-wrap: wrap;
   width: 70%;
 }
 b{
-  color: #E95838;
+  color: var(--accent-text);
   font-variant: normal;
 }
 

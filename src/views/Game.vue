@@ -1,47 +1,32 @@
-<script>
+<script setup>
 import Day from '../components/gamemode/Day.vue';
 import DaySuite from '../components/gamemode/DaySuite.vue';
-import Infinte from '../components/gamemode/Infinite.vue';
+import Infinite from '../components/gamemode/Infinite.vue';
 
-export default {
-  props: {
-    mode: String
-  },
-  components: {
-    Day,
-    DaySuite,
-    Infinte
-  },
-  data(){
-    return{
-      game_mode : this.mode,
-    }
-  },
-  created() {
-  },
-  methods: {
-  }
-}
+defineProps({
+  mode: String
+});
+const modes = { day: Day, daysuite: DaySuite, infinite: Infinite };
 </script>
 
 <template>
-  <div class="game_ctn">      
-      <!-- Add a loading indicator or any other content to show during API call -->
-      <Day v-if="game_mode=='day'" />
-      <DaySuite v-if="game_mode=='daysuite'" />
-      <Infinte v-if="game_mode=='infinite'" />
-  </div>
+  <main class="game_ctn">
+    <component :is="modes[mode]" :key="mode" />
+  </main>
 </template>
 
 <style>
 .game_ctn{
-  padding-top: 100px;
-  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
+.game_ctn h1, .game_ctn > h2{
+  text-align: center;
+}
 .game_ctn h1{
-  width: 100%;
-  font-family: 'Montserrat', sans-serif;
-  margin: 0 auto;
+  font-size: 1.6rem;
 }
 </style>

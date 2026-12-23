@@ -1,13 +1,5 @@
-<script>
+<script setup>
 import Button from '../components/Button.vue';
-import Chrono from '../components/Chrono.vue';
-export default {
-  components: {
-    Button,
-    Chrono
-  }
-}
-
 </script>
 
 <template>
@@ -23,7 +15,7 @@ export default {
 </div>
 </template>
 
-<style>
+<style scoped>
 .home_ctn{
     width: 100%;
     display: flex;
@@ -33,7 +25,8 @@ export default {
 
 
 .home_form{
-    padding-top: 100px;
+    width: 300px;
+    max-width: 100%;
 }
 
 </style>
